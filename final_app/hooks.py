@@ -7,7 +7,12 @@ app_license = "mit"
 
 # Apps
 # ------------------
-
+doctype_js = {"Warranty Claim" : "public/js/warranty_button.js","Maintenance Visit":"public/js/Maintanance_Visit.js"}
+doc_events = {
+	"Maintenance Visit": {
+		"on_submit":"final_app.Maintenance.make_material_issue"
+	}
+}
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page

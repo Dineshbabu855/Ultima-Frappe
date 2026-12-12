@@ -1,0 +1,293 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "Replacement-.YYYY.-.#####",
+ "creation": "2026-12-12 10:49:31.293388",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_85bg",
+  "warranty_claim",
+  "customer",
+  "column_break_1",
+  "company",
+  "posting_date",
+  "defective_details_section",
+  "defective_item",
+  "defective_serial_no",
+  "column_break_2",
+  "defective_warehouse",
+  "replacement_details_section",
+  "replacement_item",
+  "replacement_serial_no",
+  "column_break_3",
+  "source_warehouse",
+  "recovery_section",
+  "dismantle_required",
+  "selection_type",
+  "bom",
+  "recovered_parts",
+  "reference_section",
+  "return_stock_entry",
+  "dismantling_entry",
+  "recovery_stock_entry",
+  "column_break_4",
+  "replacement_invoice",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_85bg",
+   "fieldtype": "Section Break",
+   "label": "Warranty Details"
+    
+  },
+  {
+   "fieldname": "warranty_claim",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Warranty Claim",
+   "options": "Warranty Claim",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "warranty_claim.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+    
+  },
+  {
+   "fetch_from": "warranty_claim.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "Today",
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+    
+   "reqd": 1
+  },
+  {
+   "fieldname": "defective_details_section",
+   "fieldtype": "Section Break",
+   "label": "Defective GPU Details"
+    
+  },
+  {
+   "fetch_from": "warranty_claim.item_code",
+   "fieldname": "defective_item",
+   "fieldtype": "Link",
+   "label": "Defective Item",
+   "options": "Item",
+    
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "warranty_claim.serial_no",
+   "fieldname": "defective_serial_no",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Defective Serial No",
+   "options": "Serial No",
+    
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+    
+  },
+  {
+   "fieldname": "defective_warehouse",
+   "fieldtype": "Link",
+   "label": "Defective Warehouse",
+   "options": "Warehouse",
+    
+   "reqd": 1
+  },
+  {
+   "fieldname": "replacement_details_section",
+   "fieldtype": "Section Break",
+   "label": "Replacement GPU Details"
+    
+  },
+  {
+   "fieldname": "replacement_item",
+   "fieldtype": "Link",
+   "label": "Replacement Item",
+   "options": "Item",
+    
+   "reqd": 1
+  },
+  {
+   "fieldname": "replacement_serial_no",
+   "fieldtype": "Link",
+   "label": "Replacement Serial No",
+   "options": "Serial No",
+    
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+    
+  },
+  {
+   "fieldname": "source_warehouse",
+   "fieldtype": "Link",
+   "label": "Source Warehouse",
+   "options": "Warehouse",
+    
+   "reqd": 1
+  },
+  {
+   "fieldname": "recovery_section",
+   "fieldtype": "Section Break",
+   "label": "Dismantling and Recovery"
+    
+  },
+  {
+   "default": "0",
+   "fieldname": "dismantle_required",
+   "fieldtype": "Check",
+   "label": "Dismantle Required"
+    
+  },
+  {
+   "depends_on": "eval:doc.dismantle_required == 1",
+   "fieldname": "recovered_parts",
+   "fieldtype": "Table",
+   "label": "Recovered Parts",
+   "mandatory_depends_on": "eval:doc.dismantle_required == 1",
+   "options": "Recovered Part"
+  },
+  {
+   "fieldname": "reference_section",
+   "fieldtype": "Section Break",
+   "label": "Transaction References"
+    
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "return_stock_entry",
+   "fieldtype": "Link",
+   "label": "Return Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+    
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "dismantling_entry",
+   "fieldtype": "Link",
+   "label": "Dismantling Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+    
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+    
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "replacement_invoice",
+   "fieldtype": "Link",
+   "label": "Replacement Invoice",
+   "no_copy": 1,
+   "options": "Sales Invoice",
+    
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Replacement",
+   "print_hide": 1,
+    
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "depends_on": "eval: doc.dismantle_required",
+   "fieldname": "selection_type",
+   "fieldtype": "Select",
+   "label": "Selection Type",
+   "options": "Manual\nFrom Bom"
+    
+  },
+  {
+   "depends_on": "eval: doc.selection_type == \"From Bom\"",
+   "fieldname": "bom",
+   "fieldtype": "Link",
+   "label": "Bom",
+   "options": "BOM"
+    
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "recovery_stock_entry",
+   "fieldtype": "Link",
+   "label": "Recovery Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+    
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-05 15:08:55.428281",
+ "modified_by": "Administrator",
+ "module": "Final App",
+ "name": "Replacement",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
